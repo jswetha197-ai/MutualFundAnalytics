@@ -1,7 +1,10 @@
 import pandas as pd
+import os
 
-print("Investor Transactions Columns:")
-print(pd.read_csv("data/raw/08_investor_transactions.csv").columns.tolist())
+folder = "data/raw"
 
-print("\nScheme Performance Columns:")
-print(pd.read_csv("data/raw/07_scheme_performance.csv").columns.tolist())
+for file in os.listdir(folder):
+    if file.endswith(".csv"):
+        print("\n" + "=" * 50)
+        print(file)
+        print(pd.read_csv(os.path.join(folder, file)).columns.tolist())
